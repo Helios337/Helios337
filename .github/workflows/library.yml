@@ -1,0 +1,45 @@
+name: Shelve new books
+
+# Looks for new, changed, renamed and deleted public repositories every hour, and
+# reads the README of each one that has changed.
+# Nothing is committed when nothing has changed.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: library
+
+permissions: {}
+
+jobs:
+  shelve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Ask GitHub for the repositories
+        id: ask
+        run: echo "answer=$(node scripts/catalogue.mjs)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Draw the books and write the profile
+        if: steps.ask.outputs.answer == 'changed'
+        run: |
+          node scripts/render.mjs
+          node scripts/readme.mjs
+
+      - name: Save
+        if: steps.ask.outputs.answer == 'changed'
+        run: |
+          git add --all README.md assets docs/catalogue.json docs/guides docs/preview.jpg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Shelve the latest books"
+          git push

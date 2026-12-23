@@ -1,0 +1,31 @@
+{
+ "room": "Aditya Gupta|Aditi #6d2f1c 2026 0.7|Cell-Segmentation #5b3219 2025 0.6|Change-Impact-Graph #3b5236 2026 0.7|FinFlow #8a5128 2026 0.7|In-House-Goal-Setting-Tracking-Portal #5b3219 2026 0.8|Kalshi-clone #28452f 2026 0.7|PROJECTS #2f4a63 2026 0.7|TASK-1 #5b3219 2026 0.7|artwork-auditor #8a5128 2026 0.8|artwork-brief #3b5236 2026 0.6|biomed-ner-biobert #6d2f1c 2026 0.7|bioreactor-digital-twin #9c6630 2026 0.7|complaint-clock #28452f 2026 0.7|document-forgery-detection #9c6630 2026 0.6|fleet-telemetry #6d2f1c 2026 0.7|flytbase-drone-security-analyst #6d2f1c 2026 0.8|groweasy-csv #28452f 2026 0.7|image-classification-pipeline #8a5128 2026 0.6|indian-language-id #2f4a63 2026 0.6|indpensim-toolkit #6d2f1c 2026 0.7|live-market-dashboard #5b3219 2026 0.7|llm_observability #8a5128 2026 0.6|local-rag-pipeline #5b3219 2026 0.7|power-market-analytics #7b231f 2026 0.7|sakura-memory #6a2c4a 2026 0.5|task-3-motion-design-for-an #7b231f 2026 0.7",
+ "books": {
+  "indian-language-id": "#2f4a63 2026",
+  "flytbase-drone-security-analyst": "#6d2f1c 2026",
+  "complaint-clock": "#28452f 2026",
+  "Change-Impact-Graph": "#3b5236 2026",
+  "FinFlow": "#8a5128 2026",
+  "local-rag-pipeline": "#5b3219 2026",
+  "artwork-auditor": "#8a5128 2026",
+  "PROJECTS": "#2f4a63 2026",
+  "TASK-1": "#5b3219 2026",
+  "task-3-motion-design-for-an": "#7b231f 2026",
+  "bioreactor-digital-twin": "#9c6630 2026",
+  "indpensim-toolkit": "#6d2f1c 2026",
+  "power-market-analytics": "#7b231f 2026",
+  "live-market-dashboard": "#5b3219 2026",
+  "Kalshi-clone": "#28452f 2026",
+  "fleet-telemetry": "#6d2f1c 2026",
+  "Aditi": "#6d2f1c 2026",
+  "biomed-ner-biobert": "#6d2f1c 2026",
+  "image-classification-pipeline": "#8a5128 2026",
+  "document-forgery-detection": "#9c6630 2026",
+  "groweasy-csv": "#28452f 2026",
+  "sakura-memory": "#6a2c4a 2026",
+  "artwork-brief": "#3b5236 2026",
+  "llm_observability": "#8a5128 2026",
+  "Cell-Segmentation": "#5b3219 2025",
+  "In-House-Goal-Setting-Tracking-Portal": "#5b3219 2026"
+ }
+}

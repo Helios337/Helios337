@@ -1,10 +1,10 @@
 {
-  "name": "grand-tour",
+  "name": "library",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/catalogue.mjs && node scripts/render.mjs && node scripts/readme.mjs",
     "test": "node --test"
   }
 }
