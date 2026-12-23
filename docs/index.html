@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Tour, by Aditya Gupta</title>
+  <meta name="description" content="Six of Aditya Gupta's projects orbit the sun. Launch a probe, bend its path with gravity and visit as many as you can.">
+  <meta name="theme-color" content="#FFB31A">
+  <meta property="og:title" content="Grand Tour, by Aditya Gupta">
+  <meta property="og:description" content="Six projects orbit the sun. Launch a probe and visit as many as you can.">
+  <meta property="og:image" content="https://helios337.github.io/Helios337/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFB31A'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23E2341D'/%3E%3C/svg%3E">
+  <link rel="preload" href="font/latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="font/font.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Grand Tour</h1>
+      <p>Six projects by <a href="https://github.com/Helios337">Aditya Gupta</a> orbit this sun. Launch a probe and visit as many as you can.</p>
+    </header>
+
+    <div class="sky">
+      <svg id="chart" tabindex="0" role="application" aria-label="Star chart. Left and right arrows change the angle, up and down change the power, space launches." aria-describedby="status"></svg>
+    </div>
+
+    <section class="controls" aria-label="Launch controls">
+      <p id="status" role="status">Drag on the chart to aim. Let go to launch.</p>
+      <div class="dials">
+        <label>Angle <output id="angle-value" for="angle"></output><input id="angle" type="range" min="0" max="359.5" step="0.5"></label>
+        <label>Power <output id="power-value" for="power"></output><input id="power" type="range" min="1" max="100" step="1"></label>
+      </div>
+      <div class="buttons">
+        <button id="launch" class="main" type="button">Launch</button>
+        <button id="hint" type="button">Find me a route</button>
+      </div>
+      <p class="post" id="post" hidden><a id="post-link" target="_blank" rel="noopener">Post this flight</a> to put your trail on my GitHub profile. It opens an issue from your account.</p>
+    </section>
+
+    <section class="projects" aria-label="Projects">
+      <div class="tally"><h2 id="tally"></h2><p id="best"></p></div>
+      <ul id="list"></ul>
+      <div class="extras">
+        <button id="sound" type="button" aria-pressed="false">Turn sound on</button>
+        <button id="clear" type="button">Clear trails</button>
+      </div>
+    </section>
+  </main>
+  <noscript><p>The game needs JavaScript. All projects are on <a href="https://github.com/Helios337">my GitHub profile</a>.</p></noscript>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
