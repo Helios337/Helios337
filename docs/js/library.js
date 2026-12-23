@@ -16,7 +16,7 @@ const CREASED = [0.045, 0.04, 0.055]; // an unfolded letter never lies quite fla
 const basis = (x, y, z) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 const STANDING = basis(v(0, 0, -1), v(0, 1, 0), v(1, 0, 0));
-export const LYING = basis(v(0, 0, -1), v(-1, 0, 0), v(0, 1, 0));
+const LYING = basis(v(0, 0, -1), v(-1, 0, 0), v(0, 1, 0));
 const READING = basis(v(1, 0, 0), v(0, 0, -1), v(0, 1, 0));
 const LOOK_DOWN = basis(v(1, 0, 0), v(0, 0, -1), v(0, 1, 0));
 const turnedBy = (axis, angle, q) => new THREE.Quaternion().setFromAxisAngle(axis, angle).multiply(q);
@@ -679,7 +679,7 @@ export class Library {
 }
 
 /** What brass and gold reflect: a dark room, a tall window and a candle. */
-export function candlelight(renderer) {
+function candlelight(renderer) {
   const room = new THREE.Scene();
   const glow = (colour, power, w, h, x, y, z) => {
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(colour).multiplyScalar(power), side: THREE.DoubleSide }));

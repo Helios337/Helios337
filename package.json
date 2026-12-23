@@ -4,7 +4,7 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node scripts/catalogue.mjs && node scripts/render.mjs && node scripts/readme.mjs",
+    "build": "node scripts/catalogue.mjs && node scripts/render.mjs",
     "test": "node --test"
   }
 }

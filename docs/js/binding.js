@@ -205,8 +205,7 @@ export function paintSpine(book, { wear }, look = binding(book), height = 900) {
   for (const y of [(0.034 + bands[0]) / 2, (bands[0] + bands[1]) / 2, (bands[2] + bands[3]) / 2]) {
     at(p, w / 2, y * h, 0, () => p.gold((c) => TOOLS[look.tool](c, r)));
   }
-  // On a book drawn lying down the year reads the same way as the title.
-  at(p, w / 2, ((bands[3] + 0.966) / 2) * h, look.lying ? Math.PI / 2 : 0, () => letter(p, { lines: [book.created.slice(0, 4)], size: Math.min(w * 0.3, h * 0.05) }));
+  at(p, w / 2, ((bands[3] + 0.966) / 2) * h, 0, () => letter(p, { lines: [book.created.slice(0, 4)], size: Math.min(w * 0.3, h * 0.05) }));
 
   wearDown(p, look, chance(book, 'rub'), label);
   p.shade(0, 0, w, 0, [[0, 'rgba(12,4,0,.55)'], [0.13, 'rgba(12,4,0,.06)'], [0.42, 'rgba(255,220,170,.07)'], [0.87, 'rgba(12,4,0,.08)'], [1, 'rgba(12,4,0,.6)']]);

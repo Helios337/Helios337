@@ -3,7 +3,6 @@
 import { toGuide } from './guide.js';
 
 export const OWNER = 'Helios337';
-export const LIBRARY_URL = 'https://helios337.github.io/Helios337/';
 export const REPOS_URL = `https://github.com/${OWNER}?tab=repositories`;
 
 /** Forks are other people's work, so they get no book. Set to true to add them. */
