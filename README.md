@@ -119,8 +119,11 @@ One of these eight is the flight in the picture above.
 Post a flight from the game and its trail joins this chart, with your name in the ranking.
 
 <!-- flights:start -->
-No one has posted a flight yet.
-The first trail on the shared chart could be yours.
+<img src="assets/sky.svg" width="100%" alt="Star chart with the trails of the first flight posted by visitors.">
+
+| Rank | Pilot | Projects | Last visit | Replay |
+| ---: | :--- | :--- | ---: | :--- |
+| 1 | [@Helios337](https://github.com/Helios337) | 6 of 6 | 22.24 s | [330°, power 47](https://helios337.github.io/Helios337/?angle=330&power=47) |
 <!-- flights:end -->
 
 ## Projects
