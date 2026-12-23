@@ -250,6 +250,20 @@ $('post').hidden = Boolean(library);
 
 // ---- Reading ----
 
+const wayOut = $('leave').getAttribute('href');
+
+/** The Back link leads one step back: from a book or the letter to the desk, from the desk to GitHub. */
+function setReading(reading) {
+  root.classList.toggle('reading', reading);
+  $('leave').lastElementChild.textContent = reading ? 'Back to the desk' : 'Back to GitHub';
+  $('leave').setAttribute('href', reading ? './' : wayOut);
+}
+$('leave').addEventListener('click', (event) => {
+  if ((!open && !mail) || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  if (open) closeBook(); else closeLetter();
+});
+
 function show(...sides) { for (const side of [pages.left, pages.right]) side.classList.toggle('shown', sides.includes(side)); }
 
 function flatPages() {
@@ -276,7 +290,7 @@ async function openBook(name, { remember = true, chapter = '' } = {}) {
   $('hint').hidden = true;
   document.title = `${book.name} - The Library of ${owner}`;
   if (remember) history.pushState({ book: book.name }, '', `#${encodeURIComponent(book.name)}`);
-  root.classList.add('reading');
+  setReading(true);
 
   // A new or changed repository needs a fresh index and guide. Ask while the book flies.
   const fresh = book.index && !book.stale ? null : freshen(book);
@@ -364,7 +378,7 @@ async function closeBook({ remember = true } = {}) {
 /** Tidies up after a book or the letter, and gives the focus back. */
 function backAtTheDesk() {
   document.title = `The Library of ${owner}`;
-  root.classList.remove('reading');
+  setReading(false);
   busy = false;
   if (library?.waiting) { library.waiting = false; library.setBooks(books); listBooks(); }
   const back = cameFrom?.isConnected ? cameFrom : [...$('shelf').querySelectorAll('button')].find((b) => b.dataset.book === cameFrom?.dataset?.book);
@@ -408,7 +422,7 @@ async function openLetter({ remember = true } = {}) {
   $('hint').hidden = true;
   document.title = `A letter from ${owner}`;
   if (remember) history.pushState({}, '', '#/letter');
-  root.classList.add('reading');
+  setReading(true);
   writeLetter();
   if (library) await library.openLetter();
   const letter = $('letter');

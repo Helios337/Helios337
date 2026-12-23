@@ -59,15 +59,18 @@ button { background: none; border: 0; cursor: pointer; }
 #arrange input:checked + span { color: var(--gilt); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 #arrange input:focus-visible + span { outline: 2px solid var(--gilt); outline-offset: -2px; }
 .actions { display: flex; align-items: center; gap: 10px; }
-.actions button, .actions a, .controls button, #shut, #post {
+.actions button, .actions a, .controls button, #shut, #post, #leave {
   display: inline-block; padding: 9px 18px 11px; line-height: 24px; color: var(--cream); text-decoration: none; white-space: nowrap; border-radius: 3px;
   background: #3a1c0c; box-shadow: inset 0 0 0 1px rgb(230 189 106 / .42), 0 2px 6px rgb(0 0 0 / .4);
 }
 @media (hover: hover) {
-  .actions :is(button, a):hover, .controls button:hover, #shut:hover, #post:hover { background: #55290f; }
+  .actions :is(button, a):hover, .controls button:hover, #shut:hover, #post:hover, #leave:hover { background: #55290f; }
   #arrange label:hover span { color: var(--gilt); }
 }
-:is(.actions, .controls) :is(button, a):active { transform: translateY(1px); }
+:is(.actions, .controls) :is(button, a):active, #leave:active { transform: translateY(1px); }
+
+#leave { position: fixed; z-index: 2; left: max(16px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); }
+#leave svg { width: 20px; height: 16px; margin-right: 9px; vertical-align: -2px; fill: none; stroke: var(--gilt); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---- The open book: real text laid over the 3D pages ---- */
 #reader { position: fixed; inset: 0; outline: none; }
@@ -237,7 +240,9 @@ button { background: none; border: 0; cursor: pointer; }
 /* ---- Without 3D: the catalogue is the page, and books open on flat paper ---- */
 .flat, .flat body { overflow: auto; }
 .flat #room, .flat .vignette, .flat #bar, .flat #hint { display: none; }
-.flat #catalogue { position: static; margin: 16px auto; }
+.flat #catalogue { position: static; margin: 76px auto 16px; }
+.flat #leave { position: absolute; }
+.flat.reading #leave { position: fixed; z-index: 4; }
 .flat #reader { background: rgb(12 5 1 / .8); z-index: 3; }
 .flat #letter { background: rgb(12 5 1 / .8); z-index: 3; }
 .flat :is(.page, .sheet) { background: var(--paper) url(textures/paper.webp) center / 100% 100%; }
@@ -246,7 +251,14 @@ button { background: none; border: 0; cursor: pointer; }
   #bar { flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding-inline: 10px; }
   #hint { bottom: 106px; font-size: 18px; }
 }
+/* Where the paper reaches the corner, the Back link is only its arrow */
+@media (max-width: 1000px) {
+  .reading #leave { left: 8px; top: 8px; padding: 9px 11px 11px; }
+  .reading #leave svg { margin: 0; }
+  .reading #leave span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 440px) {
+  .sheet h2 { padding-left: 30px; }
   #arrange legend { display: none; }
   .actions { gap: 6px; }
   .actions :is(button, a), .controls button { padding-inline: 12px; }
@@ -254,6 +266,9 @@ button { background: none; border: 0; cursor: pointer; }
   #cards { padding-inline: 8px; }
 }
 @media (max-width: 350px) {
+  #leave { left: 8px; top: 8px; padding: 9px 11px 11px; }
+  #leave svg { margin: 0; }
+  #leave span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   body { font-size: 16px; }
   .actions :is(button, a), .controls button { padding-inline: 8px; }
   #arrange span { padding-inline: 9px; }
