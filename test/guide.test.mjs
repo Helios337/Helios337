@@ -16,6 +16,11 @@ test('marks inside a line are read, and names with _ stay whole', () => {
   assert.equal(flat(inline('3 < 4 &amp; 5 &#62; 4, \\*not\\* bold')), '3 < 4 & 5 > 4, *not* bold');
 });
 
+test('tags leave the text, but code words keep what stands in < >', () => {
+  assert.deepEqual(inline('<b>Set</b> `<your-site>`<br>and `?key=<API_KEY>` <kbd>Enter</kbd>'), ['Set ', ['c', '<your-site>'], ' and ', ['c', '?key=<API_KEY>'], ' Enter']);
+  assert.equal(flat(inline('one ` tick and <i>a tag</i>')), 'one ` tick and a tag');
+});
+
 test('lists, tables, code and pictures become blocks', () => {
   const blocks = parse('- one\n  goes on\n- two\n\n1. first\n\n   ```sh\n   run me\n   ```\n2. second\n\n| A | B |\n|---|:-:|\n| 1 | `x\\|y` |\n\nText ![shot](docs/a.png) more\n\n    indented');
   assert.deepEqual(blocks.map((b) => b.type), ['ul', 'ol', 'code', 'ol', 'table', 'p', 'img', 'p']);

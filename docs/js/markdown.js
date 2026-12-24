@@ -19,9 +19,12 @@ const IMAGE = /!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^)]*["'])?\s*\)/;
 const LINKED_IMAGE = new RegExp(`\\[\\s*${IMAGE.source}\\s*\\]\\([^)]*\\)`, 'g');
 const PIECE = /(`+)([\s\S]*?[^`])\1(?!`)|\[((?:[^[\]]|\[[^\]]*\])*)\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^)]*["'])?\s*\)|<(https?:\/\/[^>\s]+)>|\*\*([\s\S]+?)\*\*|(?<![\w])__([\s\S]+?)__(?!\w)|\*([^\s*](?:[^*]*[^\s*])?)\*|(?<![\w])_([^\s_](?:[^_]*[^\s_])?)_(?!\w)|\bhttps?:\/\/[^\s<>()]+[^\s<>().,;:!?'"]/;
 
+// Code words come first, so that `<your-site>` is not taken for a tag.
+const TAG = /(`+)[\s\S]*?[^`]\1(?!`)|<br\s*\/?>|<(?!https?:)\/?[a-z][^>]*>/gi;
+
 /** Splits a line of text into words and marked pieces. */
 export function inline(source) {
-  const text = source.replace(/<br\s*\/?>/gi, ' ').replace(/<(?!https?:)\/?[a-z][^>]*>/gi, '');
+  const text = source.replace(TAG, (all, code) => (code ? all : /^<br/i.test(all) ? ' ' : ''));
   const out = [];
   const plain = (part) => {
     const clean = decode(part.replace(/\\([\\`*_{}[\]()#+\-.!|<>~])/g, '$1').replace(/~~/g, ''));

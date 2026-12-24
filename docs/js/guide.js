@@ -5,7 +5,7 @@
 import { flat, parse } from './markdown.js';
 
 /** Raise this when guides are made in a new way, so that the saved ones are made again. */
-export const GUIDE_FORMAT = 1;
+export const GUIDE_FORMAT = 2;
 
 const CHAPTERS = [
   ['what', 'What it does', 1500],
